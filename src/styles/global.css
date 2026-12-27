@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { @apply bg-charcoal font-sans text-lg font-light text-sand antialiased; overflow-x: clip; }
+  h1, h2, h3, h4 { @apply font-serif font-bold leading-tight text-cream; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-glow; }
+}
+
+@layer components {
+  .section { @apply mx-auto max-w-6xl px-5 py-24; }
+  .eyebrow { @apply block text-center text-xs font-normal uppercase tracking-[0.35em] text-glow; }
+  .section-title { @apply mb-12 mt-2 text-center text-4xl md:text-5xl; }
+  .section-title::after {
+    content: '◆';
+    @apply mx-auto mt-3 block w-44 text-[11px] text-gold;
+    background:
+      linear-gradient(#b08a4a, #b08a4a) left / 66px 1px no-repeat,
+      linear-gradient(#b08a4a, #b08a4a) right / 66px 1px no-repeat;
+  }
+  .btn-primary { @apply inline-block bg-amber-button px-7 py-3 text-sm font-medium uppercase tracking-[0.18em] text-night transition hover:brightness-110; }
+  .btn-outline { @apply inline-block border border-amber px-7 py-3 text-sm font-medium uppercase tracking-[0.18em] text-cream transition hover:bg-amber hover:text-night; }
+  .royal-frame {
+    @apply border border-amber/40 bg-surface/90 shadow-card;
+    outline: 1px solid rgba(201, 138, 69, 0.25);
+    outline-offset: -10px;
+  }
+  .arch-card { @apply overflow-hidden rounded-t-[160px] border border-amber/30 bg-surface p-2 shadow-card; }
+  .nav-link { @apply relative text-sm font-normal uppercase tracking-widest text-cream; }
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-glow transition-transform duration-300;
+  }
+  .nav-link:hover::after, .nav-link.active::after { @apply scale-x-100; }
+  .smoke {
+    @apply pointer-events-none absolute h-40 w-24 rounded-full opacity-0;
+    background: #fff6ea;
+    filter: blur(24px);
+    animation: smoke 3s ease-out infinite;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@keyframes smoke {
+  0% { transform: translateY(70px) scale(0.4); opacity: 0; }
+  30% { opacity: calc(0.7 * var(--p, 1) * var(--p, 1)); }
+  100% { transform: translate(35px, -190px) scale(1.9); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
